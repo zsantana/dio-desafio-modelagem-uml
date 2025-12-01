@@ -1,9 +1,47 @@
-# dio-desafio-modelagem-uml
+📱 Desafio POO – Modelagem e Diagramação de um Componente iPhone
 
-📱 Diagrama UML – Componente iPhone
+Este repositório contém a modelagem UML e a implementação em Java do componente iPhone, seguindo o desafio proposto pela DIO – Trilha Java.
+O objetivo é representar, através de interfaces e classes, as funcionalidades principais demonstradas no anúncio do primeiro iPhone (2007), incluindo:
 
-Você pode colar o diagrama abaixo diretamente em um arquivo Markdown (README.md) usando Mermaid:
+Reprodutor Musical
 
+Aparelho Telefônico
+
+Navegador na Internet
+
+🎯 Objetivos do Desafio
+
+✔ Criar um diagrama UML que represente as funcionalidades acima
+✔ Implementar as interfaces e a classe iPhone em Java
+✔ Organizar o projeto seguindo boas práticas de POO
+✔ Submeter o repositório na plataforma da DIO
+
+🧩 Funcionalidades Modeladas
+🎵 Reprodutor Musical
+
+tocar()
+
+pausar()
+
+selecionarMusica(String musica)
+
+📞 Aparelho Telefônico
+
+ligar(String numero)
+
+atender()
+
+iniciarCorreioVoz()
+
+🌐 Navegador na Internet
+
+exibirPagina(String url)
+
+adicionarNovaAba()
+
+atualizarPagina()
+
+📊 Diagrama UML (Mermaid)
 classDiagram
     direction LR
 
@@ -44,16 +82,17 @@ classDiagram
     iPhone ..|> AparelhoTelefonico
     iPhone ..|> NavegadorInternet
 
-☕ Implementação em Java (Opcional, mas recomendada)
-📁 Estrutura recomendada
+🛠 Implementação em Java
+📁 Estrutura de pastas
 src/
  └── br/com/dio/iphone/
        ├── ReprodutorMusical.java
        ├── AparelhoTelefonico.java
        ├── NavegadorInternet.java
-       └── iPhone.java
+       ├── iPhone.java
+       └── Main.java   (opcional)
 
-🧩 Interfaces
+📜 Interfaces
 ReprodutorMusical.java
 package br.com.dio.iphone;
 
@@ -136,10 +175,8 @@ public class iPhone implements ReprodutorMusical, AparelhoTelefonico, NavegadorI
     }
 }
 
-🎯 Como testar
-
-Crie uma classe Main.java (opcional):
-
+▶️ Classe de Teste (Opcional)
+Main.java
 package br.com.dio.iphone;
 
 public class Main {
@@ -159,3 +196,31 @@ public class Main {
         iphone.atualizarPagina();
     }
 }
+
+🚀 Como Executar
+
+Clone o repositório:
+
+git clone https://github.com/seu-usuario/seu-repositorio.git
+
+
+Abra a pasta no IntelliJ, Eclipse ou VS Code com extensão Java.
+
+Execute a classe Main.
+
+📚 Referência
+
+Vídeo do lançamento do iPhone (2007)
+Trecho relevante: 00:15 a 00:55
+
+🏆 Conclusão
+
+Este projeto demonstra uma aplicação prática dos pilares da Programação Orientada a Objetos, utilizando:
+
+Encapsulamento
+
+Abstração
+
+Interfaces
+
+Polimorfismo
