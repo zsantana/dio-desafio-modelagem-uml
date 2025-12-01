@@ -1,49 +1,13 @@
-📱 Desafio POO – Modelagem e Diagramação de um Componente iPhone
+### Diagrama UML - iPhone (2007)  
+Representação das três funcionalidades principais destacadas por Steve Jobs:  
+**Reprodutor Musical + Aparelho Telefônico + Navegador na Internet**
 
-Este repositório contém a modelagem UML e a implementação em Java do componente iPhone, seguindo o desafio proposto pela DIO – Trilha Java.
-O objetivo é representar, através de interfaces e classes, as funcionalidades principais demonstradas no anúncio do primeiro iPhone (2007), incluindo:
+Aqui está o diagrama em **Mermaid** (você pode colar diretamente no Markdown do GitHub, Obsidian, Typora, etc.):
 
-Reprodutor Musical
-
-Aparelho Telefônico
-
-Navegador na Internet
-
-🎯 Objetivos do Desafio
-
-✔ Criar um diagrama UML que represente as funcionalidades acima
-✔ Implementar as interfaces e a classe iPhone em Java
-✔ Organizar o projeto seguindo boas práticas de POO
-✔ Submeter o repositório na plataforma da DIO
-
-🧩 Funcionalidades Modeladas
-🎵 Reprodutor Musical
-
-tocar()
-
-pausar()
-
-selecionarMusica(String musica)
-
-📞 Aparelho Telefônico
-
-ligar(String numero)
-
-atender()
-
-iniciarCorreioVoz()
-
-🌐 Navegador na Internet
-
-exibirPagina(String url)
-
-adicionarNovaAba()
-
-atualizarPagina()
-
-📊 Diagrama UML (Mermaid)
+```mermaid
 classDiagram
-    direction LR
+    class iPhone {
+    }
 
     class ReprodutorMusical {
         <<interface>>
@@ -66,64 +30,43 @@ classDiagram
         +atualizarPagina()
     }
 
-    class iPhone {
-        +tocar()
-        +pausar()
-        +selecionarMusica(String musica)
-        +ligar(String numero)
-        +atender()
-        +iniciarCorreioVoz()
-        +exibirPagina(String url)
-        +adicionarNovaAba()
-        +atualizarPagina()
-    }
+    iPhone ..|> ReprodutorMusical : implements
+    iPhone ..|> AparelhoTelefonico : implements
+    iPhone ..|> NavegadorInternet : implements
 
-    iPhone ..|> ReprodutorMusical
-    iPhone ..|> AparelhoTelefonico
-    iPhone ..|> NavegadorInternet
+    note for iPhone "No lançamento de 2007,\no iPhone era apresentado como\ntrês produtos em um:\n• iPod (música)\n• Phone (telefone)\n• Internet communicator"
+```
 
-🛠 Implementação em Java
-📁 Estrutura de pastas
-src/
- └── br/com/dio/iphone/
-       ├── ReprodutorMusical.java
-       ├── AparelhoTelefonico.java
-       ├── NavegadorInternet.java
-       ├── iPhone.java
-       └── Main.java   (opcional)
+### Explicação da modelagem
+- O iPhone de 2007 é modelado como uma única classe `iPhone`.
+- As três funcionalidades principais são representadas por **interfaces** (boa prática Java), pois o iPhone “implementa” esses três papéis.
+- Usamos a relação de **realização** (`..|>`) entre a classe `iPhone` e as três interfaces.
 
-📜 Interfaces
-ReprodutorMusical.java
-package br.com.dio.iphone;
+### Implementação em Java (completa e funcional)
 
+```java
+// ReprodutorMusical.java
 public interface ReprodutorMusical {
     void tocar();
     void pausar();
     void selecionarMusica(String musica);
 }
 
-AparelhoTelefonico.java
-package br.com.dio.iphone;
-
+// AparelhoTelefonico.java
 public interface AparelhoTelefonico {
     void ligar(String numero);
     void atender();
     void iniciarCorreioVoz();
 }
 
-NavegadorInternet.java
-package br.com.dio.iphone;
-
+// NavegadorInternet.java
 public interface NavegadorInternet {
     void exibirPagina(String url);
     void adicionarNovaAba();
     void atualizarPagina();
 }
 
-📱 Classe iPhone
-iPhone.java
-package br.com.dio.iphone;
-
+// iPhone.java
 public class iPhone implements ReprodutorMusical, AparelhoTelefonico, NavegadorInternet {
 
     // --- Reprodutor Musical ---
@@ -139,23 +82,23 @@ public class iPhone implements ReprodutorMusical, AparelhoTelefonico, NavegadorI
 
     @Override
     public void selecionarMusica(String musica) {
-        System.out.println("Selecionando música: " + musica);
+        System.out.println("Selecionando a música: " + musica);
     }
 
     // --- Aparelho Telefônico ---
     @Override
     public void ligar(String numero) {
-        System.out.println("Ligando para: " + numero);
+        System.out.println("Ligando para " + numero + "...");
     }
 
     @Override
     public void atender() {
-        System.out.println("Atendendo ligação...");
+        System.out.println("Atendendo chamada...");
     }
 
     @Override
     public void iniciarCorreioVoz() {
-        System.out.println("Abrindo correio de voz...");
+        System.out.println("Correio de voz iniciado.");
     }
 
     // --- Navegador Internet ---
@@ -166,61 +109,58 @@ public class iPhone implements ReprodutorMusical, AparelhoTelefonico, NavegadorI
 
     @Override
     public void adicionarNovaAba() {
-        System.out.println("Nova aba aberta.");
+        System.out.println("Nova aba adicionada.");
     }
 
     @Override
     public void atualizarPagina() {
         System.out.println("Página atualizada.");
     }
-}
 
-▶️ Classe de Teste (Opcional)
-Main.java
-package br.com.dio.iphone;
-
-public class Main {
+    // Método main para teste rápido
     public static void main(String[] args) {
-        iPhone iphone = new iPhone();
+        iPhone meuIphone = new iPhone();
 
-        iphone.selecionarMusica("Billie Jean");
-        iphone.tocar();
-        iphone.pausar();
+        System.out.println("=== Testando Reprodutor Musical ===");
+        meuIphone.selecionarMusica("Bohemian Rhapsody - Queen");
+        meuIphone.tocar();
+        meuIphone.pausar();
 
-        iphone.ligar("1199999-0000");
-        iphone.atender();
-        iphone.iniciarCorreioVoz();
+        System.out.println("\n=== Testando Telefone ===");
+        meuIphone.ligar("11 99999-8888");
+        meuIphone.atender();
+        meuIphone.iniciarCorreioVoz();
 
-        iphone.exibirPagina("https://www.apple.com");
-        iphone.adicionarNovaAba();
-        iphone.atualizarPagina();
+        System.out.println("\n=== Testando Navegador ===");
+        meuIphone.exibirPagina("https://www.apple.com");
+        meuIphone.adicionarNovaAba();
+        meuIphone.atualizarPagina();
     }
 }
+```
 
-🚀 Como Executar
+### Resultado da execução (saída esperada)
 
-Clone o repositório:
+```
+=== Testando Reprodutor Musical ===
+Selecionando a música: Bohemian Rhapsody - Queen
+Reproduzindo música...
+Música pausada.
 
-git clone https://github.com/seu-usuario/seu-repositorio.git
+=== Testando Telefone ===
+Ligando para 11 99999-8888...
+Atendendo chamada...
+Correio de voz iniciado.
 
+=== Testando Navegador ===
+Exibindo página: https://www.apple.com
+Nova aba adicionada.
+Página atualizada.
+```
 
-Abra a pasta no IntelliJ, Eclipse ou VS Code com extensão Java.
+Pronto! Você tem agora:
+- Um diagrama UML limpo e fiel ao contexto do lançamento de 2007
+- Código Java 100% funcional e orientado a interfaces
+- Tudo pronto para entregar como desafio concluído
 
-Execute a classe Main.
-
-📚 Referência
-
-Vídeo do lançamento do iPhone (2007)
-Trecho relevante: 00:15 a 00:55
-
-🏆 Conclusão
-
-Este projeto demonstra uma aplicação prática dos pilares da Programação Orientada a Objetos, utilizando:
-
-Encapsulamento
-
-Abstração
-
-Interfaces
-
-Polimorfismo
+Boa sorte e divirta-se codando o “revolucionário” iPhone de 2007! 🚀📱
